@@ -1,0 +1,54 @@
+/* Estilo general del cuerpo */
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom, #1a1a40, #3b1a6b); /* azul-morado degradado */
+  font-family: 'Arial', sans-serif;
+  color: white;
+  text-align: center;
+}
+
+/* Estrellas parpadeando y moviéndose suavemente */
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle linear infinite, drift linear infinite;
+  opacity: 0.3;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes drift {
+  0% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-5px) translateX(5px); }
+  100% { transform: translateY(0) translateX(0); }
+}
+
+/* Luna central */
+#moon {
+  font-size: 100px;
+  cursor: pointer;
+  transition: transform 0.3s;
+  z-index: 1;
+}
+
+#moon:hover {
+  transform: scale(1.2);
+}
+
+/* Mensaje oculto */
+#message {
+  margin-top: 20px;
+  font-size: 24px;
+  opacity: 0;
+  transition: opacity 0.8s;
+  z-index: 1;
+}
